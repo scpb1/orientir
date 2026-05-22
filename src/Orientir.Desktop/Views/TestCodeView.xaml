@@ -1,0 +1,71 @@
+<UserControl x:Class="Orientir.Desktop.Views.TestCodeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid FocusManager.IsFocusScope="True">
+        <Border Width="470"
+                Padding="30"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Style="{StaticResource CardBorderStyle}"
+                FocusManager.FocusedElement="{Binding ElementName=TestCodeTextBox}">
+            <StackPanel>
+                <TextBlock Text="Введите код теста"
+                           HorizontalAlignment="Center"
+                           Style="{StaticResource CardTitleTextStyle}" />
+                <TextBlock Margin="0,10,0,0"
+                           Text="Введите шестизначный код, чтобы начать доступный для вас тест."
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           Style="{StaticResource SectionCaptionTextStyle}" />
+
+                <TextBlock Margin="0,22,0,6"
+                           Text="Код теста"
+                           Style="{StaticResource SectionCaptionTextStyle}" />
+                <TextBox x:Name="TestCodeTextBox"
+                         Text="{Binding TestCode, UpdateSourceTrigger=PropertyChanged}"
+                         MaxLength="6" />
+
+                <Button Margin="0,18,0,0"
+                        Content="_Начать тест"
+                        IsDefault="True"
+                        Command="{Binding StartTestCommand}" />
+                <Button Margin="0,10,0,0"
+                        Content="_Сбросить код"
+                        Style="{StaticResource GhostButtonStyle}"
+                        Command="{Binding ClearCodeCommand}" />
+
+                <Border Margin="0,18,0,0"
+                        Padding="14"
+                        Background="#FFF7E1"
+                        BorderBrush="#F0C36D"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Visibility="{Binding IsTestFound, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding TestName}"
+                                   FontSize="17"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Margin="0,8,0,0"
+                                   Text="{Binding Description}"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Margin="0,8,0,0"
+                                   Text="{Binding QuestionCount, StringFormat=Вопросов: {0}}"
+                                   Style="{StaticResource SectionCaptionTextStyle}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Margin="0,18,0,0"
+                        Padding="14"
+                        Background="#FFF4F4"
+                        BorderBrush="#E7A8A8"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Visibility="{Binding HasEligibilityMessage, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <TextBlock Text="{Binding EligibilityMessage}"
+                               Foreground="#8F3D3D"
+                               TextWrapping="Wrap" />
+                </Border>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

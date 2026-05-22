@@ -1,0 +1,47 @@
+<UserControl x:Class="Orientir.Desktop.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid FocusManager.IsFocusScope="True">
+        <Border Width="760"
+                Padding="28"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Style="{StaticResource CardBorderStyle}">
+            <StackPanel>
+                <TextBlock Text="{Binding PageTitle}"
+                           Style="{StaticResource PageTitleTextStyle}" />
+                <TextBlock Margin="0,8,0,0"
+                           Text="Техническая информация приложения и безопасный выход из системы"
+                           Style="{StaticResource SectionCaptionTextStyle}" />
+
+                <Grid Margin="0,28,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="220" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Текущий пользователь" />
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding FullName}" />
+
+                    <TextBlock Grid.Row="1"
+                               Margin="0,16,0,0"
+                               Text="Роль" />
+                    <TextBlock Grid.Row="1"
+                               Grid.Column="1"
+                               Margin="0,16,0,0"
+                               Text="{Binding Role}" />
+                </Grid>
+
+                <Button Margin="0,28,0,0"
+                        HorizontalAlignment="Left"
+                        Content="_Выйти из системы"
+                        Command="{Binding LogoutCommand}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

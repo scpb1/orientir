@@ -1,0 +1,385 @@
+<UserControl x:Class="Orientir.Desktop.Views.ResultDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Orientir.Desktop.Views.Controls"
+             xmlns:viewModels="clr-namespace:Orientir.Desktop.ViewModels">
+    <Grid HorizontalAlignment="Stretch"
+          Margin="{StaticResource StandalonePageMargin}"
+          FocusManager.IsFocusScope="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="{Binding PageTitle}"
+                       Style="{StaticResource PageTitleTextStyle}" />
+            <WrapPanel Grid.Column="1"
+                       HorizontalAlignment="Right"
+                       Margin="12,0,0,0"
+                       ItemHeight="44"
+                       Orientation="Horizontal">
+                <Button Content="Ко _всем результатам"
+                        Margin="0,0,12,0"
+                        Style="{StaticResource GhostButtonStyle}"
+                        Command="{Binding OpenAllResultsCommand}" />
+                <Button Content="_Назад"
+                        Style="{StaticResource GhostButtonStyle}"
+                        IsCancel="True"
+                        Command="{Binding GoBackCommand}" />
+            </WrapPanel>
+        </Grid>
+
+        <Grid Grid.Row="1"
+              Margin="0,12,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" MinWidth="280" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" MinWidth="240" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0"
+                    Margin="0,0,0,16"
+                    HorizontalAlignment="Stretch"
+                    Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" MinWidth="152" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0"
+                            Grid.Column="1"
+                            Grid.RowSpan="5"
+                            Width="1"
+                            Margin="16,2,16,2"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Stretch"
+                            Background="#DDE3ED" />
+
+                    <TextBlock Text="Тест"
+                               VerticalAlignment="Center"
+                               Style="{StaticResource SectionCaptionTextStyle}" />
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Margin="4,0,0,0"
+                               VerticalAlignment="Center"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Text="{Binding TestName}" />
+
+                    <TextBlock Grid.Row="1"
+                               Margin="0,16,0,0"
+                               VerticalAlignment="Center"
+                               Text="Учащийся"
+                               Style="{StaticResource SectionCaptionTextStyle}" />
+                    <TextBlock Grid.Row="1"
+                               Grid.Column="2"
+                               Margin="4,16,0,0"
+                               VerticalAlignment="Center"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Text="{Binding StudentFullName}" />
+
+                    <TextBlock Grid.Row="2"
+                               Margin="0,16,0,0"
+                               VerticalAlignment="Center"
+                               Text="Класс / возраст / пол"
+                               Style="{StaticResource SectionCaptionTextStyle}" />
+                    <WrapPanel Grid.Row="2"
+                               Grid.Column="2"
+                               Margin="4,16,0,0"
+                               Orientation="Horizontal"
+                               VerticalAlignment="Center">
+                        <TextBlock Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Text="{Binding ClassName}" />
+                        <TextBlock Margin="16,0,0,0"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Text="{Binding Age, StringFormat={}{0} лет}" />
+                        <TextBlock Margin="16,0,0,0"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Text="{Binding GenderDisplay}" />
+                    </WrapPanel>
+
+                    <TextBlock Grid.Row="3"
+                               Margin="0,16,0,0"
+                               VerticalAlignment="Center"
+                               Text="Начало"
+                               Style="{StaticResource SectionCaptionTextStyle}" />
+                    <TextBlock Grid.Row="3"
+                               Grid.Column="2"
+                               Margin="4,16,0,0"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Text="{Binding StartedAtDisplay}" />
+
+                    <TextBlock Grid.Row="4"
+                               Margin="0,16,0,0"
+                               VerticalAlignment="Center"
+                               Text="Завершение"
+                               Style="{StaticResource SectionCaptionTextStyle}" />
+                    <TextBlock Grid.Row="4"
+                               Grid.Column="2"
+                               Margin="4,16,0,0"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Text="{Binding FinishedAtDisplay}" />
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Column="2"
+                        MinWidth="240"
+                        HorizontalAlignment="Stretch">
+                <Border Margin="0,0,0,16"
+                        Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Статус проверки"
+                                   Style="{StaticResource CardTitleTextStyle}" />
+                        <TextBlock Margin="0,10,0,0"
+                                   Text="{Binding CheckedStatusText}" />
+                        <CheckBox x:Name="ToggleCheckedCheckBox"
+                                  Margin="0,14,0,0"
+                                  Content="_Отметить как проверенный"
+                                  IsChecked="{Binding IsChecked}"
+                                  Command="{Binding ToggleCheckedCommand}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Сводка"
+                                   Style="{StaticResource CardTitleTextStyle}" />
+                        <TextBlock Margin="0,10,0,0"
+                                   Text="Подробные баллы и ответы в блоке ниже"
+                                   Style="{StaticResource SectionCaptionTextStyle}" />
+                        <TextBlock Margin="0,8,0,0"
+                                   Text="{Binding UnreliabilityWarning}"
+                                   TextWrapping="Wrap"
+                                   Visibility="{Binding IsPotentiallyUnreliable, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource CardBorderStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="Шкалы и интерпретации"
+                               Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock Margin="0,6,0,0"
+                               Text="{Binding ScaleCountDisplay}"
+                               Style="{StaticResource SectionCaptionTextStyle}" />
+                </StackPanel>
+
+                <TabControl Grid.Row="1"
+                            Margin="0,14,0,0"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            Visibility="{Binding Scales.Count, Converter={StaticResource CountToVisibilityConverter}}"
+                            ItemsSource="{Binding Scales}">
+                    <TabControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type viewModels:ResultScaleViewModel}">
+                            <TextBlock Text="{Binding Header}"
+                                       TextTrimming="CharacterEllipsis"
+                                       MaxWidth="200" />
+                        </DataTemplate>
+                    </TabControl.ItemTemplate>
+                    <TabControl.ContentTemplate>
+                        <DataTemplate DataType="{x:Type viewModels:ResultScaleViewModel}">
+                            <ScrollViewer MaxHeight="480"
+                                          VerticalScrollBarVisibility="Auto"
+                                          Padding="0,8,0,0">
+                                <StackPanel>
+                                    <Border Padding="14"
+                                            Margin="0,0,0,12"
+                                            Background="{DynamicResource AppBackgroundBrush}"
+                                            BorderBrush="{Binding AccentBrush}"
+                                            BorderThickness="1.5"
+                                            CornerRadius="12">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding VisibilityDisplay}"
+                                                       Style="{StaticResource SectionCaptionTextStyle}" />
+                                            <TextBlock Margin="0,6,0,0"
+                                                       Text="{Binding PriorityDisplay}"
+                                                       Style="{StaticResource SectionCaptionTextStyle}" />
+                                            <Grid Margin="0,10,0,0"
+                                                  Visibility="{Binding ShowScoreBar, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <ProgressBar Grid.Column="0"
+                                                             Height="14"
+                                                             Margin="0,0,16,0"
+                                                             VerticalAlignment="Center"
+                                                             Minimum="0"
+                                                             Maximum="100"
+                                                             Value="{Binding ScoreFillPercent}"
+                                                             Foreground="{Binding AccentBrush}"
+                                                             Background="#E4E9F0"
+                                                             BorderThickness="0" />
+                                                <TextBlock Grid.Column="1"
+                                                           VerticalAlignment="Center"
+                                                           FontSize="18"
+                                                           FontWeight="SemiBold"
+                                                           Text="{Binding PointsDisplay}" />
+                                            </Grid>
+                                            <TextBlock Margin="0,8,0,0"
+                                                       Text="{Binding ZonesLegend}"
+                                                       TextWrapping="Wrap"
+                                                       Style="{StaticResource SectionCaptionTextStyle}"
+                                                       Visibility="{Binding HasZonesLegend, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                            <Grid Margin="0,10,0,0"
+                                                  Visibility="{Binding HideScoreBar, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                <TextBlock HorizontalAlignment="Right"
+                                                           FontSize="17"
+                                                           FontWeight="SemiBold"
+                                                           Text="{Binding ScoreDisplay, StringFormat=Балл: {0}}" />
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Padding="14"
+                                            Margin="0,0,0,12"
+                                            Background="{DynamicResource SurfaceBrush}"
+                                            CornerRadius="12"
+                                            Visibility="{Binding HasInterpretation, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                        <TextBlock Text="{Binding Interpretation}"
+                                                   TextWrapping="Wrap" />
+                                    </Border>
+
+                                    <ItemsControl ItemsSource="{Binding Questions}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="{x:Type viewModels:ResultQuestionViewModel}">
+                                                <Border Margin="0,0,0,10"
+                                                        Padding="12"
+                                                        BorderBrush="{DynamicResource BorderBrushNeutral}"
+                                                        BorderThickness="1"
+                                                        CornerRadius="12">
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding Number, StringFormat=Вопрос {0}}"
+                                                                   FontWeight="SemiBold" />
+                                                        <TextBlock Margin="0,6,0,0"
+                                                                   Text="{Binding Text}"
+                                                                   TextWrapping="Wrap" />
+                                                        <TextBlock Margin="0,8,0,0"
+                                                                   Text="{Binding Answer, StringFormat=Ответ: {0}}"
+                                                                   Style="{StaticResource SectionCaptionTextStyle}" />
+                                                        <TextBlock Margin="0,4,0,0"
+                                                                   Text="{Binding ScoreDisplay, StringFormat=Балл: {0}}"
+                                                                   Style="{StaticResource SectionCaptionTextStyle}" />
+                                                        <Border Margin="0,8,0,0"
+                                                                Padding="10,8"
+                                                                Background="#FFF7E1"
+                                                                BorderBrush="#F0C36D"
+                                                                BorderThickness="1"
+                                                                CornerRadius="10"
+                                                                Visibility="{Binding HasWarning, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                            <TextBlock Text="{Binding Warning}"
+                                                                       Foreground="#8A6116"
+                                                                       TextWrapping="Wrap" />
+                                                        </Border>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </DataTemplate>
+                    </TabControl.ContentTemplate>
+                </TabControl>
+
+                <controls:LoadingStateView Grid.Row="1"
+                                           Margin="0,18,0,0"
+                                           Title="Загружаем детальный результат"
+                                           Description="Подготавливаем шкалы, интерпретации и ответы по вопросам."
+                                           Visibility="Collapsed">
+                    <controls:LoadingStateView.Style>
+                        <Style TargetType="controls:LoadingStateView">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Scales.Count}" Value="0" />
+                                        <Condition Binding="{Binding IsBusy}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </controls:LoadingStateView.Style>
+                </controls:LoadingStateView>
+
+                <controls:ContentStateView Grid.Row="1"
+                                           Margin="0,18,0,0"
+                                           Title="В результате пока нет шкал"
+                                           Description="Проверьте данные сессии или обновите экран, если результат только что появился."
+                                           ActionText="Обновить"
+                                           ActionCommand="{Binding RefreshCommand}"
+                                           ShowAction="True"
+                                           Visibility="Collapsed">
+                    <controls:ContentStateView.Style>
+                        <Style TargetType="controls:ContentStateView">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Scales.Count}" Value="0" />
+                                        <Condition Binding="{Binding IsBusy}" Value="False" />
+                                        <Condition Binding="{Binding HasError}" Value="False" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </controls:ContentStateView.Style>
+                </controls:ContentStateView>
+
+                <controls:ContentStateView Grid.Row="1"
+                                           Margin="0,18,0,0"
+                                           Title="Не удалось загрузить детальный результат"
+                                           Description="{Binding ErrorMessage}"
+                                           ActionText="Повторить"
+                                           ActionCommand="{Binding RefreshCommand}"
+                                           ShowAction="True"
+                                           Visibility="Collapsed">
+                    <controls:ContentStateView.Style>
+                        <Style TargetType="controls:ContentStateView">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Scales.Count}" Value="0" />
+                                        <Condition Binding="{Binding IsBusy}" Value="False" />
+                                        <Condition Binding="{Binding HasError}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </controls:ContentStateView.Style>
+                </controls:ContentStateView>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

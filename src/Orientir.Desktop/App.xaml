@@ -1,0 +1,85 @@
+<Application x:Class="Orientir.Desktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="clr-namespace:Orientir.Desktop.ViewModels"
+             xmlns:views="clr-namespace:Orientir.Desktop.Views"
+             xmlns:services="clr-namespace:Orientir.Desktop.Services">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Typography.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Icons.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <services:BooleanToBrushConverter x:Key="BooleanToBrushConverter" />
+            <services:CountToVisibilityConverter x:Key="CountToVisibilityConverter" />
+
+            <DataTemplate DataType="{x:Type viewModels:PsychologistShellViewModel}">
+                <views:PsychologistShellView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:StudentShellViewModel}">
+                <views:StudentShellView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:LoginViewModel}">
+                <views:LoginView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:DashboardViewModel}">
+                <views:DashboardView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:StudentsViewModel}">
+                <views:StudentsView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:StudentProfileViewModel}">
+                <views:StudentProfileView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:StudentEditorViewModel}">
+                <views:StudentEditorView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:TestsViewModel}">
+                <views:TestsView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:TestDetailsViewModel}">
+                <views:TestDetailsView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:ResultsViewModel}">
+                <views:ResultsView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:ResultDetailsViewModel}">
+                <views:ResultDetailsView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:SettingsViewModel}">
+                <views:SettingsView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:PlaceholderPageViewModel}">
+                <views:PlaceholderPageView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:TestCodeViewModel}">
+                <views:TestCodeView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:TestTakingViewModel}">
+                <views:TestTakingView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModels:TestFinishedViewModel}">
+                <views:TestFinishedView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

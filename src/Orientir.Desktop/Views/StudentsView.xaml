@@ -1,0 +1,484 @@
+<UserControl x:Class="Orientir.Desktop.Views.StudentsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Orientir.Desktop.Views.Controls"
+             xmlns:viewModels="clr-namespace:Orientir.Desktop.ViewModels">
+    <Grid HorizontalAlignment="Stretch"
+          FocusManager.IsFocusScope="True"
+          FocusManager.FocusedElement="{Binding ElementName=StudentSearchTextBox}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="{Binding PageTitle}"
+                           Style="{StaticResource PageTitleTextStyle}" />
+                <TextBlock Margin="0,6,0,0"
+                           Text="Поиск, фильтры и управление профилями учащихся"
+                           Style="{StaticResource SectionCaptionTextStyle}" />
+            </StackPanel>
+
+            <WrapPanel Grid.Column="1"
+                       HorizontalAlignment="Right"
+                       ItemHeight="44"
+                       Orientation="Horizontal"
+                       VerticalAlignment="Top">
+                <Button Content="_Шаблон"
+                        Margin="0,0,12,0"
+                        Style="{StaticResource GhostButtonStyle}"
+                        Command="{Binding DownloadTemplateCommand}" />
+                <Button Content="_Импорт Excel"
+                        Margin="0,0,12,0"
+                        Style="{StaticResource GhostButtonStyle}"
+                        Command="{Binding ImportStudentsCommand}" />
+                <Button Content="_Добавить учащегося"
+                        Command="{Binding CreateStudentCommand}" />
+            </WrapPanel>
+        </Grid>
+
+        <Border Grid.Row="1"
+                Margin="0,20,0,20"
+                Style="{StaticResource CardBorderStyle}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="300" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="8"
+                    MinWidth="120"
+                    Margin="0,0,0,16"
+                    HorizontalAlignment="Stretch">
+                        <TextBlock Text="Пол"
+                       Style="{StaticResource SectionCaptionTextStyle}" />
+                        <ComboBox Margin="0,8,0,0"
+                      VerticalContentAlignment="Center"
+                      ItemsSource="{Binding GenderOptions}"
+                      SelectedItem="{Binding SelectedGender}"
+                      DisplayMemberPath="Title" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2"
+                    MinWidth="120"
+                    Margin="0,0,0,16"
+                    HorizontalAlignment="Stretch">
+                        <TextBlock Text="Класс"
+                       Style="{StaticResource SectionCaptionTextStyle}" />
+                        <TextBox Margin="0,8,0,0"
+                     Text="{Binding ClassFilter, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="4"
+                    MinWidth="120"
+                    Margin="0,0,0,16"
+                    HorizontalAlignment="Stretch">
+                        <TextBlock Text="Возраст от"
+                       Style="{StaticResource SectionCaptionTextStyle}" />
+                        <TextBox Margin="0,8,0,0"
+                     Text="{Binding AgeFromText, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="6"
+                    MinWidth="120"
+                    Margin="0,0,0,16"
+                    HorizontalAlignment="Stretch">
+                        <TextBlock Text="Возраст до"
+                       Style="{StaticResource SectionCaptionTextStyle}" />
+                        <TextBox Margin="0,8,0,0"
+                     Text="{Binding AgeToText, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="0"
+                    MinWidth="180"
+                    Margin="0,0,0,16"
+                    HorizontalAlignment="Stretch">
+                        <TextBlock Text="Сортировка"
+                       Style="{StaticResource SectionCaptionTextStyle}" />
+                        <ComboBox Margin="0,8,0,0"
+                                  Width="250"
+                                  HorizontalAlignment="Left"
+                      VerticalContentAlignment="Center"
+                      ItemsSource="{Binding SortOptions}"
+                      SelectedItem="{Binding SelectedSort}"
+                      DisplayMemberPath="Title" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="297" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="123" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0"
+                    MinWidth="220"
+                                Height="69"
+                    Margin="0,0,0,16"
+                    HorizontalAlignment="Stretch">
+                        <TextBlock Text="Поиск учащегося"
+                       Style="{StaticResource SectionCaptionTextStyle}" />
+                        <TextBox x:Name="StudentSearchTextBox"
+                     Margin="0,8,0,0"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2"
+                    MinWidth="180"
+                                Height="69"
+                    Margin="0,0,0,16"
+                    VerticalAlignment="Center">
+                        <CheckBox Name="StarBox" Content="☆" FontSize="40" Margin="0,21,0,0"
+                                  HorizontalAlignment="Right"
+                                  VerticalAlignment="Center"
+                                  ToolTip="Показывать только избранное"
+                                  IsChecked="{Binding OnlyShowFavorites}">
+                            <CheckBox.Style>
+                                <Style TargetType="CheckBox">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="CheckBox">
+                                                <TextBlock x:Name="Txt" Text="☆" Foreground="#FF6B7280"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter TargetName="Txt" Property="Text" Value="★"/>
+                                                        <Setter TargetName="Txt" Property="Foreground" Value="Gold"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </CheckBox.Style>
+                        </CheckBox>
+                        
+                        
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="4"
+ Margin="0,24,0,0"
+ Orientation="Horizontal">
+                        <Button Content="_Применить"
+ Margin="0,0,12,12"
+ IsDefault="True"
+ Command="{Binding ApplyFiltersCommand}" />
+                     
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="6"
+                    Margin="0,24,0,0"
+                    Orientation="Horizontal">
+                        
+                        <Button Content="_Сбросить"
+                    Margin="0,0,0,12"
+                    Style="{StaticResource GhostButtonStyle}"
+                    Command="{Binding ClearFiltersCommand}" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource CardBorderStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" 
+                        Text="Список учащихся"
+                               VerticalAlignment="Center"
+                               Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock HorizontalAlignment="Right"
+                               Grid.Column="1" 
+                               VerticalAlignment="Center"
+                               Margin="32,0,20,0"
+                               Text="{Binding TotalCount, StringFormat=Всего: {0}}"
+                               Style="{StaticResource SectionCaptionTextStyle}" />
+                    <Button Content="Удалить найденных"
+                            Grid.Column="2" 
+                            Width="200"
+                Style="{StaticResource GhostButtonStyle}"
+                Command="{Binding DeleteDisplayedStudentsCommand}" />
+                </Grid>
+
+                <ScrollViewer Grid.Row="1"
+                              Margin="0,18,0,0"
+                              Visibility="{Binding Students.Count, Converter={StaticResource CountToVisibilityConverter}}"
+                              VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Students}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:StudentListItemViewModel}">
+                                <Border Margin="0,0,0,10"
+                                        Padding="16"
+                                        Background="{DynamicResource SurfaceBrush}"
+                                        BorderBrush="{DynamicResource BorderBrushNeutral}"
+                                        BorderThickness="1"
+                                        CornerRadius="14">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" MinWidth="160" />
+                                            <ColumnDefinition Width="Auto" MinWidth="72" />
+                                            <ColumnDefinition Width="Auto" MinWidth="88" />
+                                            <ColumnDefinition Width="Auto" MinWidth="56" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+
+                                        <Grid Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="70" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border Width="70"
+            Height="70"
+            CornerRadius="20"
+            Background="{DynamicResource PrimarySoftBrush}"
+            VerticalAlignment="Top">
+                                                <Image Source="{Binding Avatar}"
+               Width="60"
+               Height="60"
+               Stretch="Uniform"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center" />
+                                            </Border>
+
+                                            <StackPanel Grid.Column="1"
+                Margin="12,0,0,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding FullName}"
+                   FontSize="18"
+                                                               Margin="0,5,0,0"
+                   FontWeight="SemiBold"
+                   TextWrapping="Wrap" />
+                                                    <TextBlock Margin="10,0,0,0"
+                                                   FontSize="18"
+FontWeight="SemiBold"
+                                                   HorizontalAlignment="Right"
+                                                   VerticalAlignment="Center"
+                                                   Text="{Binding ClassDisplay, StringFormat={}({0})}" />
+                                                    <CheckBox Margin="10,0,0,0"
+                                                            VerticalAlignment="Center"
+                                                          HorizontalAlignment="Center"
+                                                            ToolTip="Показывать в избранном"
+                                                            FontSize="25"
+                                                            IsChecked="{Binding IsFavorite, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                                        <CheckBox.Style>
+                                                            <Style TargetType="CheckBox">
+                                                                <Setter Property="Template">
+                                                                    <Setter.Value>
+                                                                        <ControlTemplate TargetType="CheckBox">
+                                                                            <TextBlock x:Name="Txt" Text="☆" Foreground="#FF6B7280"/>
+                                                                            <ControlTemplate.Triggers>
+                                                                                <Trigger Property="IsChecked" Value="True">
+                                                                                    <Setter TargetName="Txt" Property="Text" Value="★"/>
+                                                                                    <Setter TargetName="Txt" Property="Foreground" Value="Gold"/>
+                                                                                </Trigger>
+                                                                            </ControlTemplate.Triggers>
+                                                                        </ControlTemplate>
+                                                                    </Setter.Value>
+                                                                </Setter>
+                                                            </Style>
+                                                        </CheckBox.Style>
+                                                    </CheckBox>
+                                                </StackPanel>
+                                                <TextBlock Margin="0,4,0,0"
+                   Text="{Binding Login, StringFormat=Логин: {0}}"
+                   Style="{StaticResource SectionCaptionTextStyle}" />
+                                                <TextBlock Margin="0,2,0,0"
+                   
+                   Text="{Binding PasswordForListDisplay, StringFormat=Пароль: {0}}"
+                   Style="{StaticResource SectionCaptionTextStyle}" />
+                                                <TextBlock Margin="0,8,0,0"
+                   Text="{Binding Note, StringFormat=Заметка: {0}}"
+                   TextWrapping="Wrap"
+                   FontStyle="Italic"
+                   Foreground="{DynamicResource TextSecondaryBrush}">
+                                                    <TextBlock.Style>
+                                                        <Style BasedOn="{StaticResource SectionCaptionTextStyle}" TargetType="TextBlock">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding HasNote}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Grid>
+
+
+
+
+                                        <Button Content="_Профиль"
+                                                    Grid.Column="1"
+                                                    VerticalAlignment="Top"
+                                                    Margin="0,0,8,0"
+                                                    Command="{Binding DataContext.OpenStudentProfileCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}" />
+                                            <Button Content="_Изменить"
+                                                    Grid.Column="2"
+                                                    VerticalAlignment="Top"
+                                                    Margin="0,0,8,0"
+                                                    Command="{Binding DataContext.EditStudentCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}" />
+                                            <Button Content="_Удалить"
+                                                    Grid.Column="3"
+                                                    VerticalAlignment="Top"
+                                                    Margin="0,0,8,0"
+                                                    Style="{StaticResource GhostButtonStyle}"
+                                                    Command="{Binding DataContext.DeleteStudentCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}" />
+                                            
+
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <Grid Grid.Row="2"
+      Margin="0,16,0,0"
+      Visibility="{Binding Students.Count, Converter={StaticResource CountToVisibilityConverter}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal"
+                VerticalAlignment="Center">
+                        <TextBlock Text="{Binding ShowingInfo}"
+                   VerticalAlignment="Center"
+                   Style="{StaticResource SectionCaptionTextStyle}" />
+
+                        <TextBlock Margin="16,0,0,0"
+                   Text="{Binding PageInfo}"
+                   VerticalAlignment="Center"
+                   Style="{StaticResource SectionCaptionTextStyle}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                Orientation="Horizontal"
+                HorizontalAlignment="Right">
+                        <Button Content="← Назад"
+                Margin="0,0,12,0"
+                Style="{StaticResource GhostButtonStyle}"
+                Command="{Binding GoPreviousPageCommand}"
+                IsEnabled="{Binding CanGoPreviousPage}" />
+
+                        <Button Content="Вперёд →"
+                                
+                Command="{Binding GoNextPageCommand}"
+                                Style="{StaticResource GhostButtonStyle}"
+                IsEnabled="{Binding CanGoNextPage}" />
+                    </StackPanel>
+                </Grid>
+
+                <controls:LoadingStateView Grid.Row="1"
+                                           Margin="0,18,0,0"
+                                           Title="Загружаем список учащихся"
+                                           Description="Подготавливаем карточки, фильтры и статистику по учащимся."
+                                           Visibility="Collapsed">
+                    <controls:LoadingStateView.Style>
+                        <Style TargetType="controls:LoadingStateView">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Students.Count}" Value="0" />
+                                        <Condition Binding="{Binding IsBusy}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </controls:LoadingStateView.Style>
+                </controls:LoadingStateView>
+
+                <controls:ContentStateView Grid.Row="1"
+                                           Margin="0,18,0,0"
+                                           Title="Список учащихся пока пуст"
+                                           Description="Добавьте первого учащегося вручную или импортируйте список из Excel-шаблона."
+                                           ActionText="Импортировать Excel"
+                                           ActionCommand="{Binding ImportStudentsCommand}"
+                                           ShowAction="True"
+                                           Visibility="Collapsed">
+                    <controls:ContentStateView.Style>
+                        <Style TargetType="controls:ContentStateView">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Students.Count}" Value="0" />
+                                        <Condition Binding="{Binding IsBusy}" Value="False" />
+                                        <Condition Binding="{Binding HasError}" Value="False" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </controls:ContentStateView.Style>
+                </controls:ContentStateView>
+
+                <controls:ContentStateView Grid.Row="1"
+                                           Margin="0,18,0,0"
+                                           Title="Не удалось загрузить список учащихся"
+                                           Description="{Binding ErrorMessage}"
+                                           ActionText="Повторить"
+                                           ActionCommand="{Binding RefreshCommand}"
+                                           ShowAction="True"
+                                           Visibility="Collapsed">
+                    <controls:ContentStateView.Style>
+                        <Style TargetType="controls:ContentStateView">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Students.Count}" Value="0" />
+                                        <Condition Binding="{Binding IsBusy}" Value="False" />
+                                        <Condition Binding="{Binding HasError}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </controls:ContentStateView.Style>
+                </controls:ContentStateView>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

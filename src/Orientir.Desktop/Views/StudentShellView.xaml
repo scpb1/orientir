@@ -1,0 +1,55 @@
+<UserControl x:Class="Orientir.Desktop.Views.StudentShellView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="{DynamicResource AppBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrushNeutral}"
+                BorderThickness="0,0,0,1">
+            <Grid Margin="20,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="{DynamicResource CompassIcon}"
+                           Width="28"
+                           Height="28"
+                           Stretch="Uniform" />
+                    <TextBlock Margin="12,0,0,0"
+                               VerticalAlignment="Center"
+                               FontWeight="Bold"
+                               Text="ОРИЕНТИР"
+                               Style="{StaticResource ShellTitleTextStyle}" />
+                </StackPanel>
+
+                <TextBlock Grid.Column="1"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Text="{Binding ShellTitle}"
+                           Style="{StaticResource ShellTitleTextStyle}" />
+
+                <Button Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource GhostButtonStyle}"
+                        Content="_Выход"
+                        Command="{Binding LogoutCommand}" />
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1"
+                      Margin="24"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <ContentControl Content="{Binding CurrentContentViewModel}" />
+        </ScrollViewer>
+    </Grid>
+</UserControl>

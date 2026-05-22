@@ -1,0 +1,81 @@
+<Window x:Class="Orientir.Desktop.Views.ImportStudentsResultWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Импорт учащихся"
+        Width="720"
+        MinHeight="400"
+        Height="480"
+        MinWidth="560"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResizeWithGrip"
+        ShowInTaskbar="False">
+    <DockPanel Margin="0,0,0,12">
+        <StackPanel DockPanel.Dock="Bottom"
+                    Margin="20,12,20,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+            <Button x:Name="CopyCredentialsButton"
+                    MinWidth="220"
+                    Margin="0,0,10,0"
+                    Click="CopyCredentials_Click"
+                    Content="_Копировать логины и пароли (TSV)" />
+            <Button MinWidth="100"
+                    IsCancel="True"
+                    IsDefault="True"
+                    Click="Close_Click"
+                    Style="{StaticResource GhostButtonStyle}"
+                    Content="Закрыть" />
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      Padding="20,16,20,0">
+            <StackPanel>
+                <TextBlock FontWeight="SemiBold"
+                           Text="Итог" />
+                <TextBlock x:Name="SummaryTextBlock"
+                           Margin="0,6,0,0"
+                           TextWrapping="Wrap" />
+
+                <StackPanel x:Name="CredentialsSection"
+                            Margin="0,18,0,0">
+                    <TextBlock FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               Text="Логины и пароли для входа в приложение" />
+                    <TextBlock Margin="0,4,0,0"
+                               Opacity="0.75"
+                               TextWrapping="Wrap"
+                               Text="Таблицу можно выделять и копировать (Ctrl+C). Эти же данные позже доступны в карточке учащегося: логин всегда виден; пароль — через кнопку «Выдать новый пароль для входа», если ученик забыл пароль." />
+                    <DataGrid x:Name="CredentialsDataGrid"
+                              Margin="0,10,0,0"
+                              MinHeight="140"
+                              MaxHeight="320"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              CanUserReorderColumns="False"
+                              ClipboardCopyMode="IncludeHeader"
+                              HeadersVisibility="Column"
+                              IsReadOnly="True"
+                              RowHeight="32"
+                              SelectionMode="Extended"
+                              SelectionUnit="Cell"
+                              VerticalScrollBarVisibility="Auto" />
+                </StackPanel>
+
+                <StackPanel x:Name="ErrorsSection"
+                            Margin="0,18,0,0"
+                            Visibility="Collapsed">
+                    <TextBlock FontWeight="SemiBold"
+                               Text="Ошибки по строкам" />
+                    <TextBox x:Name="ErrorsTextBox"
+                             Margin="0,8,0,0"
+                             MinHeight="80"
+                             AcceptsReturn="True"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

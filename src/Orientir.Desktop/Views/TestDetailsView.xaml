@@ -1,0 +1,306 @@
+<UserControl x:Class="Orientir.Desktop.Views.TestDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Orientir.Desktop.Views.Controls"
+             xmlns:viewModels="clr-namespace:Orientir.Desktop.ViewModels">
+    <Grid HorizontalAlignment="Stretch"
+          Margin="{StaticResource StandalonePageMargin}"
+          FocusManager.IsFocusScope="True"
+          FocusManager.FocusedElement="{Binding ElementName=TestNameTextBox}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="{Binding PageTitle}"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Center"
+                       Margin="5,0,0,0"
+                       FontSize="28"
+                       Style="{StaticResource PageTitleTextStyle}" />
+            <WrapPanel Grid.Column="1"
+                       HorizontalAlignment="Right"
+                       Margin="12,0,0,0"
+                       ItemHeight="44"
+                       Orientation="Horizontal">
+                <Button Content="_Удалить"
+        Command="{Binding DeleteTestCommand}" />
+                <Button Content="_Назад к тестам"
+                        Margin="12, 0,0,0"
+                        Style="{StaticResource GhostButtonStyle}"
+                        IsCancel="True"
+                        Command="{Binding BackToTestsCommand}" />
+                
+            </WrapPanel>
+        </Grid>
+
+        <Border Grid.Row="1"
+                Margin="0,20,0,20"
+                Style="{StaticResource CardBorderStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="220" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Название"
+                           FontSize="15"
+                           VerticalAlignment="Center" />
+                <TextBox x:Name="TestNameTextBox"
+                         
+                         Grid.Column="1"
+                         Grid.ColumnSpan="2"
+                         Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock Grid.Row="1"
+                           FontSize="15"
+                           Margin="0,16,0,0"
+                           Text="Описание"
+                           VerticalAlignment="Top" />
+                <TextBox Grid.Row="1"
+                         Grid.Column="1"
+                         Grid.ColumnSpan="2"
+                         Margin="0,16,0,0"
+                         Height="92"
+                         AcceptsReturn="True"
+                         Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                         TextWrapping="Wrap"
+                         VerticalContentAlignment="Top" />
+
+                <TextBlock Grid.Row="2"
+                           FontSize="15"
+                           Margin="0,16,0,0"
+                           Text="Код доступа" />
+                <TextBlock Grid.Row="2"
+                           FontSize="15"
+                           Grid.Column="1"
+                           Margin="0,16,0,0"
+                           FontWeight="SemiBold"
+                           Text="{Binding AccessCode}" />
+
+
+                <TextBlock Grid.Row="3"
+                           FontSize="15"
+                           Margin="0,18,0,0"
+                           Text="Режим"
+                           />
+                <WrapPanel Grid.Row="3"
+                           Grid.Column="1"
+                           Margin="0,16,0,0"
+                           Orientation="Horizontal">
+                    <WrapPanel.Resources>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Margin" Value="0,0,18,6" />
+                        </Style>
+                    </WrapPanel.Resources>
+                    <Border Background="#FFF6F8FB" CornerRadius="5" BorderThickness="1" BorderBrush="#FFD7DEE8"
+                            Margin="0,0, 10,0">
+                        <TextBlock Text="{Binding ModeDisplay}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Margin="5,0"
+           FontSize="15"/>
+                    </Border>
+
+                    <Border Background="#FFF6F8FB" CornerRadius="5" BorderThickness="1" BorderBrush="#FFD7DEE8"
+                            Margin="0,0, 10,0">
+                        <TextBlock Text="{Binding TimeDisplay}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Margin="5,3"
+FontSize="15"/>
+                    </Border>
+
+
+
+                    
+                </WrapPanel>
+                <TextBlock Grid.Row="4"
+                           FontSize="15"
+                           Margin="0,18,0,0"
+                           Text="Ограничения"
+                           />
+                <WrapPanel Grid.Row="4"
+                           Grid.Column="1"
+                           Margin="0,16,0,0"
+                           Orientation="Horizontal">
+                    <WrapPanel.Resources>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Margin" Value="0,0,18,6" />
+                        </Style>
+                    </WrapPanel.Resources>
+                    <Border Background="#FFF6F8FB" CornerRadius="5" BorderThickness="1" BorderBrush="#FFD7DEE8"
+                            Margin="0,0, 10,0">
+                        <TextBlock Text="{Binding AgeRangeDisplay}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Margin="5,0"
+           FontSize="15"/>
+                    </Border>
+
+                    <Border Background="#FFF6F8FB" CornerRadius="5" BorderThickness="1" BorderBrush="#FFD7DEE8"
+                            Margin="0,0, 10,0">
+                        <TextBlock Text="{Binding GenderDisplay}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Margin="5,3"
+FontSize="15"/>
+                    </Border>
+
+                    <Border Background="#FFF6F8FB" CornerRadius="5" BorderThickness="1" BorderBrush="#FFD7DEE8"
+                            Margin="0,0, 10,0">
+                        <TextBlock Text="{Binding QuestionCount, StringFormat={}{0} вопросов}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Margin="5,0"
+FontSize="15"/>
+                    </Border>
+
+
+
+                </WrapPanel>
+
+                <WrapPanel Grid.Row="4"
+                           Grid.Column="2"
+                           Margin="0,10,0,0"
+                           HorizontalAlignment="Right"
+                           Orientation="Horizontal">
+                    <Button Content="_Сохранить"
+                            IsDefault="True"
+                            Command="{Binding SaveCommand}" />
+                </WrapPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource CardBorderStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Вопросы теста"
+                           Style="{StaticResource CardTitleTextStyle}" />
+
+                <ScrollViewer Grid.Row="1"
+                              Margin="0,18,0,0"
+                              VerticalScrollBarVisibility="Auto"
+                              Visibility="{Binding Questions.Count, Converter={StaticResource CountToVisibilityConverter}}">
+                    <ItemsControl ItemsSource="{Binding Questions}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:TestQuestionViewModel}">
+                                <Border Margin="0,0,0,10"
+                                        Padding="14"
+                                        Background="{DynamicResource SurfaceBrush}"
+                                        BorderBrush="{DynamicResource BorderBrushNeutral}"
+                                        BorderThickness="1"
+                                        CornerRadius="12">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Number, StringFormat=Вопрос {0}}"
+                                                   FontWeight="SemiBold" />
+                                        <TextBlock Margin="0,8,0,0"
+                                                   Text="{Binding Text}"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Margin="0,8,0,0"
+                                                   Text="{Binding DirectionDisplay, StringFormat=Направленность: {0}}"
+                                                   Style="{StaticResource SectionCaptionTextStyle}" />
+                                        <TextBlock Margin="0,4,0,0"
+                                                   Text="{Binding ScaleCodesDisplay, StringFormat=Шкалы: {0}}"
+                                                   Style="{StaticResource SectionCaptionTextStyle}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <controls:LoadingStateView Grid.Row="1"
+                                           Margin="0,18,0,0"
+                                           Title="Загружаем карточку теста"
+                                           Description="Получаем параметры теста и список вопросов для редактирования."
+                                           Visibility="Collapsed">
+                    <controls:LoadingStateView.Style>
+                        <Style TargetType="controls:LoadingStateView">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Questions.Count}" Value="0" />
+                                        <Condition Binding="{Binding IsBusy}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </controls:LoadingStateView.Style>
+                </controls:LoadingStateView>
+
+                <controls:ContentStateView Grid.Row="1"
+                                           Margin="0,18,0,0"
+                                           Title="В тесте пока нет вопросов"
+                                           Description="Проверьте импорт или обновите карточку, если вопросы были добавлены только что."
+                                           ActionText="Обновить"
+                                           ActionCommand="{Binding RefreshCommand}"
+                                           ShowAction="True"
+                                           Visibility="Collapsed">
+                    <controls:ContentStateView.Style>
+                        <Style TargetType="controls:ContentStateView">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Questions.Count}" Value="0" />
+                                        <Condition Binding="{Binding IsBusy}" Value="False" />
+                                        <Condition Binding="{Binding HasError}" Value="False" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </controls:ContentStateView.Style>
+                </controls:ContentStateView>
+
+                <controls:ContentStateView Grid.Row="1"
+                                           Margin="0,18,0,0"
+                                           Title="Не удалось загрузить карточку теста"
+                                           Description="{Binding ErrorMessage}"
+                                           ActionText="Повторить"
+                                           ActionCommand="{Binding RefreshCommand}"
+                                           ShowAction="True"
+                                           Visibility="Collapsed">
+                    <controls:ContentStateView.Style>
+                        <Style TargetType="controls:ContentStateView">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Questions.Count}" Value="0" />
+                                        <Condition Binding="{Binding IsBusy}" Value="False" />
+                                        <Condition Binding="{Binding HasError}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </controls:ContentStateView.Style>
+                </controls:ContentStateView>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,40 @@
+<UserControl x:Class="Orientir.Desktop.Views.TestFinishedView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid FocusManager.IsFocusScope="True"
+          FocusManager.FocusedElement="{Binding ElementName=TakeAnotherTestButton}">
+        <Border Width="560"
+                MaxWidth="560"
+                Padding="36"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Style="{StaticResource CardBorderStyle}">
+            <StackPanel>
+                <TextBlock Text="{Binding Title}"
+                           Style="{StaticResource PageTitleTextStyle}"
+                           TextAlignment="Center" />
+                <TextBlock Margin="0,16,0,0"
+                           Text="{Binding Subtitle}"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap" />
+                <TextBlock Margin="0,12,0,0"
+                           Text="{Binding CompletedAtDisplay, StringFormat=Завершено: {0}}"
+                           HorizontalAlignment="Center"
+                           Style="{StaticResource SectionCaptionTextStyle}" />
+
+                <WrapPanel Margin="0,28,0,0"
+                           HorizontalAlignment="Center"
+                           Orientation="Horizontal">
+                    <Button Content="_На главную"
+                            Margin="0,0,12,0"
+                            Style="{StaticResource GhostButtonStyle}"
+                            Command="{Binding GoHomeCommand}" />
+                    <Button x:Name="TakeAnotherTestButton"
+                            Content="_Пройти ещё один тест"
+                            IsDefault="True"
+                            Command="{Binding TakeAnotherTestCommand}" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

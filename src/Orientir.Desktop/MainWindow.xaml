@@ -1,0 +1,28 @@
+<Window x:Class="Orientir.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:Orientir.Desktop.Views.Controls"
+        mc:Ignorable="d"
+        Title="{Binding WindowTitle}"
+        Width="1440"
+        Height="900"
+        MinWidth="1024"
+        MinHeight="760"
+        WindowStartupLocation="CenterScreen"
+		 
+        WindowState="Maximized"
+        Background="{DynamicResource AppBackgroundBrush}">
+    <Grid Background="{DynamicResource AppBackgroundBrush}">
+        <ContentControl Content="{Binding CurrentViewModel}" />
+        <controls:LoadingOverlay IsActive="{Binding IsBusy}" Message="{Binding BusyMessage}" />
+        <controls:SuccessBanner Message="{Binding SuccessMessage}"
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Right"
+                                Margin="24,24,24,0" />
+        <controls:ErrorBanner Message="{Binding ErrorMessage}"
+                              VerticalAlignment="Top"
+                              Margin="24" />
+    </Grid>
+</Window>
